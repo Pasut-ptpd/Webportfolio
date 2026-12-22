@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { experience } from '../data/site';
+const { work, education, softSkills } = experience;
+const badge = 'grid size-10 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent';
+---
+
+<section id="experience" class="wrap section">
+  <h2 class="reveal text-[28px]">Experience &amp; Education</h2>
+  <div class="relative mt-8 pl-8">
+    <span class="draw absolute inset-y-0 left-1 w-px bg-white/10" aria-hidden="true"></span>
+    <ol class="space-y-5">
+      <li class="reveal timeline">
+        <div class="card lift p-6">
+          <div class="flex items-center gap-4">
+            <span class={badge}><Icon name="briefcase" /></span>
+            <div>
+              <h3 class="text-lg">{work.title}</h3>
+              <p class="text-sm text-glow">{work.period}</p>
+            </div>
+          </div>
+          <ul class="mt-5 list-disc space-y-2 pl-5 text-sm text-muted marker:text-accent">
+            {work.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+      </li>
+      <li class="reveal timeline" style="--delay:0.12s">
+        <div class="card lift p-6">
+          <div class="flex items-center gap-4">
+            <span class={badge}><Icon name="cap" /></span>
+            <div>
+              <h3 class="text-lg">{education.title}</h3>
+              <p class="text-sm text-glow">{education.period}</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm text-muted">Major: {education.major}</p>
+        </div>
+      </li>
+      <li class="reveal timeline" style="--delay:0.24s">
+        <div class="card lift p-6">
+          <div class="flex items-center gap-4">
+            <span class={badge}><Icon name="users" /></span>
+            <h3 class="text-lg">Soft skills</h3>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-muted">{softSkills.join(' • ')}</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

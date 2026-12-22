@@ -1,0 +1,21 @@
+---
+import type { Picture } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  picture: Picture;
+  class?: string;
+  eager?: boolean;
+}
+const { picture, class: className, eager = false } = Astro.props;
+---
+
+{
+  picture.src ? (
+    <img src={picture.src} alt={picture.alt} loading={eager ? 'eager' : 'lazy'} draggable="false" class:list={['block object-cover', className]} />
+  ) : (
+    <div role="img" aria-label={`${picture.alt} (placeholder)`} style={`background-color:${picture.tone}`} class:list={['grid place-items-center text-white/30', className]}>
+      <Icon name="user" class="size-1/3" />
+    </div>
+  )
+}

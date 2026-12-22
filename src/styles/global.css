@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/* Change --color-accent / --color-glow to re-theme the whole site. */
+@theme {
+  --color-canvas: #0a0a0a;
+  --color-muted: #a1a1aa;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-accent: #2dd4bf;
+  --color-glow: #f59e0b;
+  --color-neon: #00d4ff;
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-canvas font-sans text-white;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-6; }
+  .section { @apply scroll-mt-16 pt-28; }
+  .card { @apply rounded-2xl border border-line bg-white/[0.03]; }
+  .chip { @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs; }
+  .glow {
+    border-color: color-mix(in srgb, var(--color-glow) 45%, transparent);
+    box-shadow: 0 0 40px color-mix(in srgb, var(--color-glow) 15%, transparent);
+  }
+  .portrait { mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+  .caret { animation: blink 1s step-end infinite; }
+  /* Active menu item: a neon pill that slides between links. */
+  .nav-pill {
+    border: 1px solid color-mix(in srgb, var(--color-neon) 40%, transparent);
+    background: color-mix(in srgb, var(--color-neon) 8%, transparent);
+    box-shadow: inset 0 0 8px color-mix(in srgb, var(--color-neon) 20%, transparent);
+    transition: translate 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  /* Intro: curtain lifts at 3s (motion.ts starts the lanyard and typewriter to match). */
+  .splash { animation: splash-up 1.05s cubic-bezier(0.76, 0, 0.24, 1) 3s forwards; }
+  .pop { animation: pop 0.7s cubic-bezier(0.34, 1.8, 0.64, 1) var(--d) both; }
+  .enter { animation: enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both; }
+
+  /* Experience + Services: darker teal band with faint mint glows, grid still showing through. */
+  .tinted {
+    margin-top: 7rem;
+    padding-bottom: 6rem;
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 40%),
+      radial-gradient(circle at 100% 70%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 40%),
+      rgb(8 20 21 / 0.55);
+  }
+  .lift { transition: translate 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+  .lift:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.45);
+  }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 2.4rem;
+    left: -2rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--color-glow);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-glow) 65%, transparent);
+  }
+  .js .draw { scale: 1 0; transform-origin: top; transition: scale 1.2s ease; }
+  .js .draw.in { scale: 1 1; }
+
+  /* Hidden only once the script is running, so content still shows without JS. */
+  .js .reveal { opacity: 0; translate: 0 32px; transition: opacity 0.55s, translate 0.55s; transition-delay: var(--delay, 0s); }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
+  .js .bar { scale: 0 1; transform-origin: left; transition: scale 1.2s ease 0.3s; }
+  .js .in .bar { scale: 1 1; }
+
+  .project { flex: 0 0 4rem; transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s, box-shadow 0.6s; }
+  .project[data-active] {
+    flex-basis: 24rem;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  @media (width >= 48rem) {
+    .project { flex: 1 1 0; }
+    .project[data-active] { flex: 8 1 0; }
+  }
+}
+
+@keyframes pop { from { opacity: 0; scale: 0.6; rotate: -12deg; } }
+@keyframes enter { from { opacity: 0; translate: var(--x, 0) var(--y, 0); } }
+@keyframes splash-up { to { translate: 0 -100%; visibility: hidden; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .splash { display: none; }
+  .enter { animation: none; }
+  .caret { animation: none; }
+  .js .reveal, .js .bar, .project, .nav-pill, .lift { transition: none; }
+}

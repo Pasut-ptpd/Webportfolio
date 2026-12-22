@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Splash from '../components/Splash.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Services from '../components/Services.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout>
+  <Splash />
+  <Header />
+  <main id="main" class="overflow-x-clip">
+    <Hero />
+    <About />
+    <Projects />
+    <div class="tinted">
+      <Experience />
+      <Services />
+    </div>
+    <Contact />
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/motion.ts';
+  import '../scripts/lanyard.ts';
+</script>

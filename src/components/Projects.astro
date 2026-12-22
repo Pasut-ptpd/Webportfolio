@@ -1,0 +1,28 @@
+---
+import Picture from './Picture.astro';
+import { projects } from '../data/site';
+---
+
+<section id="projects" class="wrap section">
+  <header class="reveal mb-10">
+    <p class="mb-2 font-mono text-xs tracking-[0.2em] text-accent">// PROJECTS</p>
+    <h2 class="text-3xl md:text-5xl">Featured Projects</h2>
+  </header>
+  <ul class="reveal flex flex-col gap-3 md:h-[480px] md:flex-row" data-accordion>
+    {projects.map(({ title, text, tags, link, picture }, i) => (
+      <li class="project group relative overflow-hidden rounded-3xl border border-line" data-active={i === 0 ? '' : undefined}>
+        <Picture picture={picture} class="absolute inset-0 size-full" />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent"></div>
+        <button type="button" class="absolute inset-0 flex cursor-pointer items-center px-5 group-data-active:hidden md:items-end md:justify-center md:px-0 md:pb-6" aria-label={`Show ${title}`}>
+          <span class="text-sm whitespace-nowrap md:rotate-180 md:[writing-mode:vertical-rl]">{title}</span>
+        </button>
+        <div class="invisible absolute bottom-0 left-0 w-full max-w-md p-6 opacity-0 transition-all duration-500 group-data-active:visible group-data-active:opacity-100 group-data-active:delay-200">
+          <h3 class="text-2xl">{title}</h3>
+          <p class="mt-2 text-sm text-zinc-300">{text}</p>
+          <ul class="mt-4 flex gap-2">{tags.map((tag) => <li class="chip">{tag}</li>)}</ul>
+          <a href={link.href} class="chip mt-4 min-h-10 bg-white/10 hover:bg-white/20">{link.label} ↗</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

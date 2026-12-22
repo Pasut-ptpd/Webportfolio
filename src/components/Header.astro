@@ -1,0 +1,17 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<header class="fixed top-0 z-50 w-full border-b border-line bg-canvas/95 backdrop-blur-md" data-header>
+  <div class="enter wrap flex flex-wrap items-center justify-between gap-x-6 py-2" style="--y:-12px; --d:3.3s">
+    <a href="#home" class="py-2 font-mono text-sm font-bold">{site.brand}</a>
+    <nav aria-label="Main">
+      <ul class="relative flex gap-1 text-sm">
+        <li class="nav-pill pointer-events-none absolute top-0 left-0 h-full w-0 rounded-full opacity-0" aria-hidden="true" data-pill></li>
+        {nav.map(({ label, href }) => (
+          <li><a href={href} class="relative block rounded-full px-3 py-2 text-muted transition hover:text-neon aria-[current=true]:text-white" data-nav>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

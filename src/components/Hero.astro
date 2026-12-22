@@ -1,0 +1,60 @@
+---
+import Picture from './Picture.astro';
+import { hero, site } from '../data/site';
+---
+
+<section id="home" class="wrap relative grid min-h-svh items-center gap-10 pt-28 pb-20 lg:grid-cols-2 lg:pt-20">
+  <div>
+    <p class="enter chip mb-6 gap-2 font-mono" style="--y:24px; --d:3.3s"><span class="size-2 animate-pulse rounded-full bg-accent"></span>{hero.status}</p>
+    <h1 class="text-[clamp(3rem,8vw,6rem)] leading-none">
+      {hero.heading.map((line, i) => (
+        <span class:list={['enter block', i > 0 && 'text-muted']} style={`--y:24px; --d:${3.2 + i * 0.1}s`}>{line}</span>
+      ))}
+    </h1>
+    <p class="enter mt-4 h-8 font-mono text-lg text-accent" style="--y:24px; --d:3.36s">
+      <span data-type={JSON.stringify(hero.words)}>{hero.words[0]}</span><span class="caret" aria-hidden="true">|</span>
+    </p>
+    <p class="enter mt-4 max-w-md text-muted" style="--y:24px; --d:3.42s">{hero.text}</p>
+    <blockquote class="enter card mt-6 w-fit max-w-full border-white/15 px-4 py-4 font-display text-[clamp(10px,2.9vw,15px)] whitespace-nowrap backdrop-blur-sm" style="--y:24px; --d:3.48s">
+      &ldquo;{hero.quote}&rdquo;
+    </blockquote>
+    <p class="enter mt-8 font-mono text-xs text-muted" style="--y:24px; --d:3.54s">&gt; explore my work below</p>
+  </div>
+
+  <!-- No clipping here: the card can be dragged anywhere on screen. Strap length = --len. -->
+  <div class="relative z-30 h-[520px] [--len:8rem] lg:-mt-20 lg:h-[640px] lg:self-start lg:[--len:14rem]" data-lanyard>
+    <svg class="pointer-events-none absolute top-0 left-1/2 size-px overflow-visible" aria-hidden="true">
+      <defs>
+        <linearGradient id="metal" x1="0" x2="1">
+          <stop offset="0" stop-color="#52525b" />
+          <stop offset="0.45" stop-color="#e4e4e7" />
+          <stop offset="1" stop-color="#3f3f46" />
+        </linearGradient>
+      </defs>
+      <path data-strap d="M0 0V224" fill="none" stroke="#5a5a60" stroke-width="28" />
+      <path data-strap id="strap-line" d="M0 0V224" fill="none" stroke="#09090b" stroke-width="26" />
+      <text class="font-mono uppercase" font-size="9" letter-spacing="2" fill="rgb(255 255 255 / 0.75)" dominant-baseline="middle">
+        <textPath href="#strap-line" startOffset="100%" text-anchor="end">{`${site.brand} • `.repeat(6)}</textPath>
+      </text>
+      <!-- Crimp that folds around the end of the strap, then the ring the card hangs from. -->
+      <g data-sleeve>
+        <path d="M-15-30H15L13-15Q12-9 6-7H-6Q-12-9-13-15Z" fill="url(#metal)" />
+        <path d="M-14-24H14" stroke="#27272a" stroke-width="1.5" />
+      </g>
+      <g data-ring><circle r="7" fill="none" stroke="url(#metal)" stroke-width="3.5" /></g>
+    </svg>
+    <div class="absolute top-(--len) left-1/2 -ml-36 flex w-72 origin-top cursor-grab touch-none flex-col items-center select-none active:cursor-grabbing" data-card>
+      <!-- Swivel hook: starts inside the ring and reaches into the card slot. -->
+      <div class="relative z-10 flex h-[30px] flex-col items-center">
+        <span class="h-3 w-2 rounded-full bg-gradient-to-r from-zinc-500 via-zinc-200 to-zinc-600"></span>
+        <span class="-mt-0.5 h-5 w-[18px] rounded-t-full rounded-b-md bg-gradient-to-r from-zinc-600 via-zinc-300 to-zinc-700"></span>
+      </div>
+      <div class="relative -mt-3 aspect-[3/4] w-full rounded-2xl bg-zinc-100 px-[13px] pt-6 pb-[13px] shadow-[0_25px_50px_rgb(0_0_0/0.65)]">
+        <span class="absolute top-2 left-1/2 h-2 w-11 -translate-x-1/2 rounded-full bg-canvas"></span>
+        <Picture picture={hero.picture} eager class="pointer-events-none size-full rounded-[9px] object-top contrast-[1.12] grayscale" />
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-xs tracking-widest text-muted">SCROLL ↓</a>
+</section>

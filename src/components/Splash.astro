@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<div class="splash fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 overflow-hidden bg-black px-6 text-center" aria-hidden="true">
+  <div class="mb-4 flex gap-3">
+    {['code', 'user', 'globe'].map((name, i) => (
+      <span class="pop grid size-11 place-items-center rounded-full border border-white/15" style={`--d:${i * 0.18}s`}><Icon name={name} /></span>
+    ))}
+  </div>
+  <p class="font-display text-3xl font-bold md:text-5xl">
+    {[['Welcome', 'to', 'my'], ['Portfolio', 'Website']].map((line, row) => (
+      <span class="flex justify-center gap-[0.3em]">
+        {line.map((word, i) => <span class="enter" style={`--y:24px; --d:${0.9 + (row * 3 + i) * 0.12}s`}>{word}</span>)}
+      </span>
+    ))}
+  </p>
+  <p class="enter rounded-full border border-white/20 bg-white/5 px-4 py-1 font-mono text-xs text-muted" style="--y:12px; --d:1.8s">{site.domain}</p>
+</div>

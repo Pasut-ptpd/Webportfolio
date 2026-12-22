@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/site';
+---
+
+<section id="services" class="wrap section">
+  <header class="reveal mb-10">
+    <p class="mb-2 font-mono text-xs tracking-[0.16em] text-accent">IT SERVICES</p>
+    <h2 class="text-4xl md:text-[44px]">How I can help</h2>
+  </header>
+  <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {services.map(({ icon, title, text }, i) => (
+      <li class="reveal" style={`--delay:${i * 0.08}s`}>
+        <div class="card lift h-full p-6">
+          <span class="grid size-10 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent"><Icon name={icon} /></span>
+          <h3 class="mt-4 text-lg">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
