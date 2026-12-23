@@ -17,8 +17,8 @@ const info = [
   </header>
   <div class="grid items-start gap-10 lg:grid-cols-2">
     <div class="reveal">
-      <h3 class="text-2xl">Let's talk about your project</h3>
-      <p class="mt-3 max-w-sm text-muted">มีโปรเจกต์หรือไอเดียที่อยากทำ ส่งข้อความมาคุยกันได้เลย</p>
+      <h3 class="text-2xl">Open to internships and entry-level roles</h3>
+      <p class="mt-3 text-[clamp(11px,2.9vw,16px)] whitespace-nowrap text-muted">Want to work together or ask about my work? Send me a message.</p>
       <ul class="mt-8 space-y-4">
         {info.map(({ icon, label, value }) => (
           <li class="flex items-center gap-4">
@@ -28,8 +28,21 @@ const info = [
         ))}
       </ul>
       <h4 class="mt-8 font-mono text-xs tracking-[0.2em] text-muted">FOLLOW ME</h4>
-      <ul class="mt-3 flex flex-wrap gap-2">
-        {site.socials.map(({ label, href }) => <li><a href={href} class="chip min-h-11 hover:border-accent">{label}</a></li>)}
+      <ul class="mt-3 flex flex-wrap gap-3">
+        {site.socials.map(({ label, icon, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-label={label}
+              title={label}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel={href.startsWith('http') ? 'noreferrer' : undefined}
+              class="grid size-11 place-items-center rounded-xl border border-line bg-white/[0.04] text-white/80 transition hover:-translate-y-0.5 hover:border-neon/55 hover:bg-neon/15 hover:text-white hover:shadow-[0_0_18px_color-mix(in_srgb,var(--color-neon)_22%,transparent)]"
+            >
+              <Icon name={icon} class="size-5" />
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
     <form class="reveal glow card grid gap-5 p-6 md:grid-cols-2" data-contact data-email={site.email}>

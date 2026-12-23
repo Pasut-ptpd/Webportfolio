@@ -1,28 +1,139 @@
 ---
+import Icon from './Icon.astro';
 import Picture from './Picture.astro';
-import { projects } from '../data/site';
+import { portfolioGroups } from '../data/site';
+
+const modals = portfolioGroups.flatMap(({ id, items }) =>
+  items.flatMap((item, i) => (item.details ? [{ modalId: `detail-${id}-${i}`, item }] : []))
+);
 ---
 
-<section id="projects" class="wrap section">
-  <header class="reveal mb-10">
-    <p class="mb-2 font-mono text-xs tracking-[0.2em] text-accent">// PROJECTS</p>
-    <h2 class="text-3xl md:text-5xl">Featured Projects</h2>
-  </header>
-  <ul class="reveal flex flex-col gap-3 md:h-[480px] md:flex-row" data-accordion>
-    {projects.map(({ title, text, tags, link, picture }, i) => (
-      <li class="project group relative overflow-hidden rounded-3xl border border-line" data-active={i === 0 ? '' : undefined}>
-        <Picture picture={picture} class="absolute inset-0 size-full" />
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent"></div>
-        <button type="button" class="absolute inset-0 flex cursor-pointer items-center px-5 group-data-active:hidden md:items-end md:justify-center md:px-0 md:pb-6" aria-label={`Show ${title}`}>
-          <span class="text-sm whitespace-nowrap md:rotate-180 md:[writing-mode:vertical-rl]">{title}</span>
-        </button>
-        <div class="invisible absolute bottom-0 left-0 w-full max-w-md p-6 opacity-0 transition-all duration-500 group-data-active:visible group-data-active:opacity-100 group-data-active:delay-200">
-          <h3 class="text-2xl">{title}</h3>
-          <p class="mt-2 text-sm text-zinc-300">{text}</p>
-          <ul class="mt-4 flex gap-2">{tags.map((tag) => <li class="chip">{tag}</li>)}</ul>
-          <a href={link.href} class="chip mt-4 min-h-10 bg-white/10 hover:bg-white/20">{link.label} ↗</a>
+<section id="projects" class="wrap section space-y-20">
+  {portfolioGroups.map(({ id, heading, items }, groupIndex) => (
+    <div id={id} class="scroll-mt-24">
+      <header class="reveal mb-10">
+        {groupIndex === 0 && <p class="mb-2 font-mono text-xs tracking-[0.2em] text-accent">// PORTFOLIO</p>}
+        <h2 class="text-3xl md:text-5xl">{heading}</h2>
+      </header>
+      <ul class:list={['reveal flex flex-col gap-3 md:h-[480px] md:flex-row', items.length === 1 && 'md:justify-center']} data-accordion>
+        {items.map(({ title, text, category, tags, link, picture, overlay = 'side', details }, i) => (
+          <li class:list={['project group relative overflow-hidden rounded-3xl border border-line', items.length === 1 && 'md:max-w-2xl']} data-active={i === 0 ? '' : undefined}>
+            <Picture picture={picture} class="absolute inset-0 size-full" />
+            {overlay === 'bottom' ? (
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/90 via-black/55 to-transparent"></div>
+            ) : (
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent"></div>
+            )}
+            <button type="button" class="absolute inset-0 flex cursor-pointer items-center px-5 group-data-active:hidden md:items-end md:justify-center md:px-0 md:pb-6" aria-label={`Show ${title}`}>
+              <span class="text-sm whitespace-nowrap md:rotate-180 md:[writing-mode:vertical-rl]">{title}</span>
+            </button>
+            <div class:list={['invisible absolute bottom-0 left-0 w-full p-6 opacity-0 transition-all duration-500 group-data-active:visible group-data-active:opacity-100 group-data-active:delay-200', overlay === 'bottom' && '[text-shadow:0_1px_8px_rgb(0_0_0/0.9)]']}>
+              {category && (
+                <span
+                  class:list={[
+                    'mb-2 inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px]',
+                    category === 'Self-study'
+                      ? 'border-neon/40 bg-neon/10 text-neon'
+                      : 'border-glow/40 bg-glow/10 text-glow',
+                  ]}
+                >
+                  {category}
+                </span>
+              )}
+              <h3 class="text-[clamp(14px,3.6vw,20px)] whitespace-nowrap">{title}</h3>
+              <p class="mt-2 text-xs leading-relaxed whitespace-pre-line text-zinc-300">{text}</p>
+              <ul class="mt-4 flex flex-wrap gap-2">{tags.map((tag) => <li class="chip">{tag}</li>)}</ul>
+              {details ? (
+                <button type="button" data-open-modal={`detail-${id}-${i}`} class="chip mt-4 min-h-10 cursor-pointer bg-white/10 transition hover:border-neon/55 hover:bg-neon/15">
+                  {link.label} ↗
+                </button>
+              ) : (
+                <a href={link.href} class="chip mt-4 min-h-10 bg-white/10 hover:bg-white/20">{link.label} ↗</a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  {modals.map(({ modalId, item }) => {
+    const details = item.details!;
+    return (
+      <dialog
+        id={modalId}
+        aria-labelledby={`${modalId}-title`}
+        class="modal m-auto max-h-[88vh] w-[min(92vw,56rem)] overflow-y-auto rounded-3xl border border-white/15 bg-canvas/95 p-0 text-white shadow-[0_24px_80px_rgb(0_0_0/0.85)] backdrop:bg-black/80 backdrop:backdrop-blur-md"
+      >
+        <div class="p-6 md:p-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <ul class="mb-3 flex flex-wrap gap-2">
+                {item.tags.map((tag) => <li class="chip">{tag}</li>)}
+              </ul>
+              <h3 id={`${modalId}-title`} class="text-xl md:text-3xl">{item.title}</h3>
+            </div>
+            <button
+              type="button"
+              data-close-modal
+              aria-label="Close details"
+              class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-neon/55 hover:bg-neon/15 hover:text-white"
+            >
+              <Icon name="close" class="size-5" />
+            </button>
+          </div>
+
+          <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+            {details.photos.map((photo) => (
+              <li class="overflow-hidden rounded-2xl border border-line bg-white/[0.03]">
+                {photo.src ? (
+                  <button
+                    type="button"
+                    data-zoom-src={photo.src}
+                    data-zoom-alt={photo.alt}
+                    aria-label={`Expand ${photo.alt}`}
+                    class="group relative block w-full cursor-zoom-in overflow-hidden"
+                  >
+                    <Picture picture={photo} class="aspect-[16/10] w-full transition duration-300 group-hover:scale-105" />
+                    <span class="pointer-events-none absolute inset-0 grid place-items-center bg-black/0 opacity-0 transition duration-200 group-hover:bg-black/45 group-hover:opacity-100">
+                      <span class="grid size-10 scale-90 place-items-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur-sm transition duration-200 group-hover:scale-100">
+                        <Icon name="expand" class="size-5" />
+                      </span>
+                    </span>
+                  </button>
+                ) : (
+                  <Picture picture={photo} class="aspect-[16/10] w-full" />
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-zinc-300 md:text-[15px]">
+            <p>{details.intro}</p>
+
+            {details.role && (
+              <div>
+                <p class="font-medium text-white">
+                  <span class="text-accent">My role:</span> {details.role}
+                </p>
+                {details.points && (
+                  <ul class="mt-2 list-disc space-y-1.5 pl-5 text-muted marker:text-accent">
+                    {details.points.map((point) => <li>{point}</li>)}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {details.learned && (
+              <p class="rounded-2xl border border-accent/25 bg-accent/5 p-4 text-zinc-200">
+                <span class="font-semibold text-accent">What I learned:</span> {details.learned}
+              </p>
+            )}
+
+            {details.closing && <p class="text-muted">{details.closing}</p>}
+          </div>
         </div>
-      </li>
-    ))}
-  </ul>
+      </dialog>
+    );
+  })}
 </section>

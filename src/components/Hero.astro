@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Picture from './Picture.astro';
 import { hero, site } from '../data/site';
 ---
@@ -15,9 +16,17 @@ import { hero, site } from '../data/site';
       <span data-type={JSON.stringify(hero.words)}>{hero.words[0]}</span><span class="caret" aria-hidden="true">|</span>
     </p>
     <p class="enter mt-4 max-w-md text-muted" style="--y:24px; --d:3.42s">{hero.text}</p>
-    <blockquote class="enter card mt-6 w-fit max-w-full border-white/15 px-4 py-4 font-display text-[clamp(10px,2.9vw,15px)] whitespace-nowrap backdrop-blur-sm" style="--y:24px; --d:3.48s">
-      &ldquo;{hero.quote}&rdquo;
-    </blockquote>
+    <div class="enter mt-6 flex flex-wrap items-center gap-6" style="--y:24px; --d:3.48s">
+      {hero.actions.map(({ label, href, icon }) => (
+        <a
+          href={href}
+          class="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/20 bg-transparent px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:border-neon/55 hover:bg-neon/15 hover:shadow-[0_0_20px_color-mix(in_srgb,var(--color-neon)_22%,transparent),inset_0_0_12px_color-mix(in_srgb,var(--color-neon)_18%,transparent)]"
+        >
+          <Icon name={icon} class="size-4 text-white" />
+          <span>{label}</span>
+        </a>
+      ))}
+    </div>
     <p class="enter mt-8 font-mono text-xs text-muted" style="--y:24px; --d:3.54s">&gt; explore my work below</p>
   </div>
 
@@ -51,7 +60,7 @@ import { hero, site } from '../data/site';
       </div>
       <div class="relative -mt-3 aspect-[3/4] w-full rounded-2xl bg-zinc-100 px-[13px] pt-6 pb-[13px] shadow-[0_25px_50px_rgb(0_0_0/0.65)]">
         <span class="absolute top-2 left-1/2 h-2 w-11 -translate-x-1/2 rounded-full bg-canvas"></span>
-        <Picture picture={hero.picture} eager class="pointer-events-none size-full rounded-[9px] object-top contrast-[1.12] grayscale" />
+        <Picture picture={hero.picture} eager class="pointer-events-none size-full rounded-[9px] object-top" />
       </div>
     </div>
   </div>

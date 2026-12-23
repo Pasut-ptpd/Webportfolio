@@ -11,7 +11,7 @@ const STIFFNESS = 150;
 const STRETCH = GRAVITY / STIFFNESS; // how far the card's own weight stretches the strap
 const MAX_STRETCH = 2.3;
 const MAX_SPEED = 1400; // keeps a hard pull from launching the card off screen
-const START_DELAY = 3750; // just after the intro curtain lifts
+const START_DELAY = 3900; // drops from the top right as the Welcome curtain clears
 
 let rest = card.offsetTop; // where the clip settles
 let length = rest - STRETCH; // unstretched strap
@@ -26,6 +26,8 @@ let lean = 0;
 let turn = 0; // 3D tilt towards the mouse
 let hover = 0;
 let last = 0;
+let dropY = 0;
+let dropVy = 0;
 let grab: { x: number; y: number } | null = null;
 const pointer = { x: 0, y: 0 };
 
@@ -55,6 +57,23 @@ const render = () => {
 const step = (now: number) => {
   const dt = Math.min((now - (last || now)) / 1000, 0.032);
   last = now;
+  if (dropY < 0) {
+    dropVy += GRAVITY * dt;
+    dropY += dropVy * dt;
+    if (dropY >= 0) {
+      dropY = 0;
+      stage.style.transform = '';
+      // Transfer part of the fall speed into a soft elastic catch and sideways swing.
+      vy = Math.min(dropVy * 0.48, 720);
+      vx = -160;
+      spin = 80;
+    } else {
+      stage.style.transform = `translateY(${dropY}px)`;
+      render();
+      requestAnimationFrame(step);
+      return;
+    }
+  }
   if (grab) {
     const box = stage.getBoundingClientRect();
     let nx = pointer.x - grab.x - (box.left + box.width / 2);
@@ -120,13 +139,14 @@ addEventListener('resize', () => {
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   drawStrap();
 } else {
-  // Start held out to the right, then let it swing.
-  const start = (26 * Math.PI) / 180;
+  // Start above the top edge with a slight angle, then drop and catch into a swing.
+  const start = (18 * Math.PI) / 180;
   x = Math.sin(start) * rest;
   y = Math.cos(start) * rest;
-  tilt = -26;
+  tilt = -18;
 
   card.addEventListener('pointerdown', (e) => {
+    if (dropY < 0) return;
     const box = stage.getBoundingClientRect();
     pointer.x = e.clientX;
     pointer.y = e.clientY;
@@ -149,6 +169,14 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   render();
   stage.style.opacity = '0';
   setTimeout(() => {
+    rest = parseFloat(getComputedStyle(card).top);
+    length = rest - STRETCH;
+    x = Math.sin(start) * rest;
+    y = Math.cos(start) * rest;
+    dropY = -(rest + card.offsetHeight + 60);
+    dropVy = 120;
+    stage.style.transform = `translateY(${dropY}px)`;
+    render();
     stage.style.opacity = '1';
     requestAnimationFrame(step);
   }, START_DELAY);

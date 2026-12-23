@@ -2,6 +2,7 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 ---
 
@@ -17,5 +18,26 @@ import { site } from '../data/site';
   <body>
     <a href="#main" class="chip sr-only z-[110] bg-canvas focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
     <slot />
+    <dialog
+      id="lightbox"
+      aria-label="Full size image"
+      class="modal m-auto max-h-none max-w-none overflow-visible border-0 bg-transparent p-0 text-white backdrop:bg-black/90 backdrop:backdrop-blur-md"
+    >
+      <div class="relative flex items-center justify-center p-4">
+        <button
+          type="button"
+          data-lightbox-close
+          aria-label="Close image"
+          class="fixed top-5 right-5 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:border-neon/60 hover:bg-neon/20"
+        >
+          <Icon name="close" class="size-5" />
+        </button>
+        <img
+          data-lightbox-img
+          alt=""
+          class="max-h-[88vh] max-w-[92vw] rounded-2xl border border-white/15 object-contain shadow-[0_24px_80px_rgb(0_0_0/0.9)]"
+        />
+      </div>
+    </dialog>
   </body>
 </html>
